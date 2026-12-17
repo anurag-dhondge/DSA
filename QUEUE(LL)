@@ -1,0 +1,349 @@
+import java.util.Arrays;
+import java.util.NoSuchElementException;
+import java.util.Scanner;
+
+class Queue {
+
+    private class Node {
+        private int data;
+        private Node next;
+
+        Node(int data) {
+            this.data = data;
+        }
+    }
+
+    private Node front;
+    private Node rear;
+    private int size;
+
+    public boolean isEmpty() {
+        return front == null;
+    }
+
+    public int getSize() {
+        return size;
+    }
+
+    // Add at rear (O(1))
+    public void enqueue(int data) {
+        Node newNode = new Node(data);
+        if (isEmpty()) {
+            front = rear = newNode;
+        } else {
+            rear.next = newNode;
+            rear = newNode;
+        }
+        size++;
+    }
+
+    // Update front element (O(1))
+    public void updateFront(int newData) {
+        if (isEmpty()) {
+            System.out.println("Queue is empty. Nothing to update.");
+            return;
+        }
+        int oldData = front.data;
+        front.data = newData;
+        System.out.println("Updated front from " + oldData + " to " + newData + ".");
+    }
+
+    // Update rear element (O(1))
+    public void updateRear(int newData) {
+        if (isEmpty()) {
+            System.out.println("Queue is empty. Nothing to update.");
+            return;
+        }
+        int oldData = rear.data;
+        rear.data = newData;
+        System.out.println("Updated rear from " + oldData + " to " + newData + ".");
+    }
+
+    // Update element at 0-based position from front (O(n))
+    public void updateAt(int position, int newData) {
+        if (isEmpty()) {
+            System.out.println("Queue is empty. Nothing to update.");
+            return;
+        }
+        if (position < 0 || position >= size) {
+            System.out.println("Invalid position. Valid range: 0 to " + (size - 1));
+            return;
+        }
+        Node current = front;
+        for (int i = 0; i < position; i++) {
+            current = current.next;
+        }
+        int oldData = current.data;
+        current.data = newData;
+        System.out.println("Updated position " + position + " from " + oldData + " to " + newData + ".");
+    }
+
+    // Update first matching value (O(n))
+    public boolean updateValue(int oldValue, int newData) {
+        Node current = front;
+        while (current != null) {
+            if (current.data == oldValue) {
+                current.data = newData;
+                System.out.println("Updated first occurrence of " + oldValue + " to " + newData + ".");
+                return true;
+            }
+            current = current.next;
+        }
+        System.out.println("Value " + oldValue + " not found in queue.");
+        return false;
+    }
+
+    // Remove from front (O(1))
+    public int dequeue() {
+        if (isEmpty()) {
+            throw new NoSuchElementException("Queue is empty. Cannot dequeue.");
+        }
+        int data = front.data;
+        Node oldFront = front;
+        front = front.next;
+        oldFront.next = null;
+        if (front == null) {
+            rear = null;
+        }
+        size--;
+        return data;
+    }
+
+    // Delete element at 0-based position from front (O(n))
+    public int deleteAt(int position) {
+        if (isEmpty()) {
+            throw new NoSuchElementException("Queue is empty. Nothing to delete.");
+        }
+        if (position < 0 || position >= size) {
+            throw new IndexOutOfBoundsException("Invalid position. Valid range: 0 to " + (size - 1));
+        }
+        if (position == 0) {
+            return dequeue();
+        }
+
+        Node prev = front;
+        for (int i = 0; i < position - 1; i++) {
+            prev = prev.next;
+        }
+        Node target = prev.next;
+        int removed = target.data;
+        prev.next = target.next;
+        if (target == rear) {
+            rear = prev;
+        }
+        target.next = null;
+        size--;
+        return removed;
+    }
+
+    // Delete first occurrence of value (O(n))
+    public boolean deleteValue(int value) {
+        int idx = indexOf(value);
+        if (idx == -1) {
+            System.out.println("Value " + value + " not found in queue.");
+            return false;
+        }
+        deleteAt(idx);
+        System.out.println("Deleted first occurrence of " + value + ".");
+        return true;
+    }
+
+    public int peek() {
+        if (isEmpty()) {
+            throw new NoSuchElementException("Queue is empty. Nothing at front.");
+        }
+        return front.data;
+    }
+
+    public int peekRear() {
+        if (isEmpty()) {
+            throw new NoSuchElementException("Queue is empty. Nothing at rear.");
+        }
+        return rear.data;
+    }
+
+    public int indexOf(int value) {
+        Node current = front;
+        int index = 0;
+        while (current != null) {
+            if (current.data == value) {
+                return index;
+            }
+            current = current.next;
+            index++;
+        }
+        return -1;
+    }
+
+    public boolean contains(int value) {
+        return indexOf(value) != -1;
+    }
+
+    public void reverse() {
+        if (size < 2) {
+            System.out.println("Queue reversed.");
+            return;
+        }
+        Node prev = null;
+        Node current = front;
+        rear = front;
+
+        while (current != null) {
+            Node nextNode = current.next;
+            current.next = prev;
+            prev = current;
+            current = nextNode;
+        }
+        front = prev;
+        System.out.println("Queue reversed.");
+    }
+
+    public int[] toArray() {
+        int[] result = new int[size];
+        Node current = front;
+        int i = 0;
+        while (current != null) {
+            result[i++] = current.data;
+            current = current.next;
+        }
+        return result;
+    }
+
+    public void clear() {
+        front = rear = null;
+        size = 0;
+        System.out.println("Queue cleared.");
+    }
+
+    public void display() {
+        if (isEmpty()) {
+            System.out.println("Queue is empty...");
+            return;
+        }
+        System.out.print("Front -> ");
+        Node temp = front;
+        while (temp != null) {
+            System.out.print(temp.data + (temp.next != null ? " -> " : ""));
+            temp = temp.next;
+        }
+        System.out.println(" <- Rear");
+    }
+}
+
+public class QueueUsingLinkedList {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Queue queue = new Queue();
+        int choice;
+
+        do {
+            System.out.println("\n=== Queue (Linked List) Menu ===");
+            System.out.println("1.  Enqueue (Add at Rear)");
+            System.out.println("2.  Dequeue (Delete at Front)");
+            System.out.println("3.  Delete at Position");
+            System.out.println("4.  Delete by Value");
+            System.out.println("5.  Update Front");
+            System.out.println("6.  Update Rear");
+            System.out.println("7.  Update at Position");
+            System.out.println("8.  Update by Value");
+            System.out.println("9.  Peek Front");
+            System.out.println("10. Peek Rear");
+            System.out.println("11. Search Value (Index & Contains)");
+            System.out.println("12. Reverse Queue");
+            System.out.println("13. Convert to Array");
+            System.out.println("14. Display Queue");
+            System.out.println("15. Check if Empty");
+            System.out.println("16. Show Size");
+            System.out.println("17. Clear Queue");
+            System.out.println("0.  Exit");
+            System.out.print("Enter your choice: ");
+
+            while (!scanner.hasNextInt()) {
+                System.out.print("Enter a valid number: ");
+                scanner.next();
+            }
+            choice = scanner.nextInt();
+
+            switch (choice) {
+                case 1 -> {
+                    System.out.print("Enter value to enqueue: ");
+                    queue.enqueue(scanner.nextInt());
+                }
+                case 2 -> {
+                    try {
+                        System.out.println("Dequeued: " + queue.dequeue());
+                    } catch (NoSuchElementException e) {
+                        System.out.println(e.getMessage());
+                    }
+                }
+                case 3 -> {
+                    System.out.print("Enter 0-based position from front: ");
+                    int pos = scanner.nextInt();
+                    try {
+                        System.out.println("Deleted at position " + pos + ": " + queue.deleteAt(pos));
+                    } catch (NoSuchElementException | IndexOutOfBoundsException e) {
+                        System.out.println(e.getMessage());
+                    }
+                }
+                case 4 -> {
+                    System.out.print("Enter value to delete: ");
+                    queue.deleteValue(scanner.nextInt());
+                }
+                case 5 -> {
+                    System.out.print("Enter new front value: ");
+                    queue.updateFront(scanner.nextInt());
+                }
+                case 6 -> {
+                    System.out.print("Enter new rear value: ");
+                    queue.updateRear(scanner.nextInt());
+                }
+                case 7 -> {
+                    System.out.print("Enter 0-based position from front: ");
+                    int pos = scanner.nextInt();
+                    System.out.print("Enter new value: ");
+                    int val = scanner.nextInt();
+                    queue.updateAt(pos, val);
+                }
+                case 8 -> {
+                    System.out.print("Enter old value to replace: ");
+                    int oldVal = scanner.nextInt();
+                    System.out.print("Enter new value: ");
+                    int newVal = scanner.nextInt();
+                    queue.updateValue(oldVal, newVal);
+                }
+                case 9 -> {
+                    try {
+                        System.out.println("Front element: " + queue.peek());
+                    } catch (NoSuchElementException e) {
+                        System.out.println(e.getMessage());
+                    }
+                }
+                case 10 -> {
+                    try {
+                        System.out.println("Rear element: " + queue.peekRear());
+                    } catch (NoSuchElementException e) {
+                        System.out.println(e.getMessage());
+                    }
+                }
+                case 11 -> {
+                    System.out.print("Enter value to search: ");
+                    int target = scanner.nextInt();
+                    int idx = queue.indexOf(target);
+                    System.out.println("Contains: " + queue.contains(target) +
+                            (idx != -1 ? " (index from front: " + idx + ")" : ""));
+                }
+                case 12 -> queue.reverse();
+                case 13 -> System.out.println("Array: " + Arrays.toString(queue.toArray()));
+                case 14 -> queue.display();
+                case 15 -> System.out.println(queue.isEmpty() ? "Queue is empty." : "Queue is not empty.");
+                case 16 -> System.out.println("Current size: " + queue.getSize());
+                case 17 -> queue.clear();
+                case 0 -> System.out.println("Exiting...");
+                default -> System.out.println("Invalid choice.");
+            }
+        } while (choice != 0);
+
+        scanner.close();
+    }
+}
