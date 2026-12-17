@@ -1,0 +1,140 @@
+import java.util.Scanner;
+
+class LinkedStack 
+{
+    private class Node 
+    {
+        int data;
+        Node next;
+
+        Node(int data) 
+        {
+            this.data = data;
+        }
+    }
+
+    private Node top;
+    private int size = 0;
+
+    public void push(int data) 
+    {
+        Node newNode = new Node(data);
+        newNode.next = top;
+        top = newNode;
+        size++;
+    }
+
+    public int pop() 
+    {
+        if (isEmpty()) 
+        {
+            System.out.println("Stack Underflow!");
+            return -1;
+        }
+        int removed = top.data;
+        top = top.next;
+        size--;
+        return removed;
+    }
+
+    public int peek() 
+    {
+        if (isEmpty()) 
+        {
+            System.out.println("Stack is empty!");
+            return -1;
+        }
+        return top.data;
+    }
+
+    public boolean isEmpty() 
+    {
+        return top == null;
+    }
+
+    public int getSize() 
+    {
+        return size;
+    }
+
+    public void display() 
+    {
+        if (isEmpty()) 
+        {
+            System.out.println("Stack is empty.");
+            return;
+        }
+        System.out.print("Top -> ");
+        for (Node temp = top; temp != null; temp = temp.next) 
+        {
+            System.out.print(temp.data + " -> ");
+        }
+        System.out.println("null");
+    }
+}
+
+public class StackUsingLinkedListDemo 
+{
+    public static void main(String[] args) 
+    {
+        Scanner sc = new Scanner(System.in);
+        LinkedStack stack = new LinkedStack();
+        int choice;
+
+        do 
+        {
+            System.out.println("\n--- Linked Stack Menu ---");
+            System.out.println("1. Push");
+            System.out.println("2. Pop");
+            System.out.println("3. Peek");
+            System.out.println("4. Display");
+            System.out.println("5. Size");
+            System.out.println("0. Exit");
+            System.out.print("Choice: ");
+
+            while (!sc.hasNextInt()) 
+            {
+                System.out.print("Enter a valid integer: ");
+                sc.next();
+            }
+            choice = sc.nextInt();
+
+            switch (choice) 
+            {
+                case 1:
+                    System.out.print("Enter value: ");
+                    stack.push(sc.nextInt());
+                    stack.display();
+                    break;
+                case 2:
+                    int popped = stack.pop();
+                    if (popped != -1) 
+                    {
+                        System.out.println("Popped: " + popped);
+                    }
+                    stack.display();
+                    break;
+                case 3:
+                    int topVal = stack.peek();
+                    if (topVal != -1) 
+                    {
+                        System.out.println("Top element: " + topVal);
+                    }
+                    break;
+                case 4:
+                    stack.display();
+                    break;
+                case 5:
+                    System.out.println("Size: " + stack.getSize());
+                    break;
+                case 0:
+                    System.out.println("Exiting...");
+                    break;
+                default:
+                    System.out.println("Invalid choice.");
+            }
+        } while (choice != 0);
+
+        sc.close();
+    }
+}
