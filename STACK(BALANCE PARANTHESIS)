@@ -1,0 +1,38 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+public class BalancedParentheses 
+{
+    public static void main(String[] args) 
+    {
+        String expression = "{(a + b) * [c - d]}";
+        System.out.println("Is balanced? " + checkIfBalanced(expression));
+    }
+
+    public static boolean checkIfBalanced(String expression) 
+    {
+        Deque<Character> stack = new ArrayDeque<>();
+        for (char c : expression.toCharArray()) 
+        {
+            if (c == '(' || c == '[' || c == '{') 
+            {
+                stack.push(c);
+            } 
+            else if (c == ')' || c == ']' || c == '}') 
+            {
+                if (stack.isEmpty()) 
+                {
+                    return false;
+                }
+                char open = stack.pop();
+                if ((c == ')' && open != '(') || 
+                    (c == ']' && open != '[') || 
+                    (c == '}' && open != '{')) 
+                {
+                    return false;
+                }
+            }
+        }
+        return stack.isEmpty();
+    }
+}
