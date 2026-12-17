@@ -1,14 +1,13 @@
-import java.util.Objects;
 import java.util.Scanner;
 
-class DoublyLinkedList<T extends Comparable<T>> {
+class DoublyLinkedList {
 
-    private class Node {
-        private T data;
-        private Node next;
-        private Node prev;
+    private static class Node {
+        int data;
+        Node next;
+        Node prev;
 
-        Node(T data) {
+        Node(int data) {
             this.data = data;
         }
     }
@@ -17,7 +16,7 @@ class DoublyLinkedList<T extends Comparable<T>> {
     private Node tail;
     private int size;
 
-    public void addAtBeginning(T data) {
+    public void addAtBeginning(int data) {
         Node newNode = new Node(data);
         if (head == null) {
             head = tail = newNode;
@@ -29,7 +28,7 @@ class DoublyLinkedList<T extends Comparable<T>> {
         size++;
     }
 
-    public void addAtEnd(T data) {
+    public void addAtEnd(int data) {
         Node newNode = new Node(data);
         if (head == null) {
             head = tail = newNode;
@@ -41,7 +40,7 @@ class DoublyLinkedList<T extends Comparable<T>> {
         size++;
     }
 
-    public void addAtPosition(T data, int position) {
+    public void addAtPosition(int data, int position) {
         if (position < 0 || position > size) {
             System.out.println("Invalid position. Valid range: 0 to " + size);
             return;
@@ -68,27 +67,27 @@ class DoublyLinkedList<T extends Comparable<T>> {
         size++;
     }
 
-    public void updateAtBeginning(T newData) {
+    public void updateAtBeginning(int newData) {
         if (head == null) {
             System.out.println("List is empty. Nothing to update.");
             return;
         }
-        T oldData = head.data;
+        int oldData = head.data;
         head.data = newData;
-        System.out.println("Updated beginning from '" + oldData + "' to '" + newData + "'.");
+        System.out.println("Updated beginning from " + oldData + " to " + newData + ".");
     }
 
-    public void updateAtEnd(T newData) {
+    public void updateAtEnd(int newData) {
         if (tail == null) {
             System.out.println("List is empty. Nothing to update.");
             return;
         }
-        T oldData = tail.data;
+        int oldData = tail.data;
         tail.data = newData;
-        System.out.println("Updated end from '" + oldData + "' to '" + newData + "'.");
+        System.out.println("Updated end from " + oldData + " to " + newData + ".");
     }
 
-    public void updateAtPosition(T newData, int position) {
+    public void updateAtPosition(int newData, int position) {
         if (head == null) {
             System.out.println("List is empty. Nothing to update.");
             return;
@@ -111,9 +110,9 @@ class DoublyLinkedList<T extends Comparable<T>> {
             current = current.next;
         }
 
-        T oldData = current.data;
+        int oldData = current.data;
         current.data = newData;
-        System.out.println("Updated position " + position + " from '" + oldData + "' to '" + newData + "'.");
+        System.out.println("Updated position " + position + " from " + oldData + " to " + newData + ".");
     }
 
     public void deleteAtBeginning() {
@@ -121,17 +120,15 @@ class DoublyLinkedList<T extends Comparable<T>> {
             System.out.println("List is empty. Nothing to delete.");
             return;
         }
-        T removed = head.data;
+        int removed = head.data;
         if (head == tail) {
             head = tail = null;
         } else {
-            Node oldHead = head;
             head = head.next;
             head.prev = null;
-            oldHead.next = null;
         }
         size--;
-        System.out.println("Deleted '" + removed + "' from beginning.");
+        System.out.println("Deleted " + removed + " from beginning.");
     }
 
     public void deleteAtEnd() {
@@ -139,17 +136,15 @@ class DoublyLinkedList<T extends Comparable<T>> {
             System.out.println("List is empty. Nothing to delete.");
             return;
         }
-        T removed = tail.data;
+        int removed = tail.data;
         if (head == tail) {
             head = tail = null;
         } else {
-            Node oldTail = tail;
             tail = tail.prev;
             tail.next = null;
-            oldTail.prev = null;
         }
         size--;
-        System.out.println("Deleted '" + removed + "' from end.");
+        System.out.println("Deleted " + removed + " from end.");
     }
 
     public void deleteByPosition(int position) {
@@ -178,17 +173,15 @@ class DoublyLinkedList<T extends Comparable<T>> {
         Node target = temp.next;
         temp.next = target.next;
         target.next.prev = temp;
-        target.prev = null;
-        target.next = null;
         size--;
-        System.out.println("Deleted '" + target.data + "' at position " + position + ".");
+        System.out.println("Deleted " + target.data + " at position " + position + ".");
     }
 
-    public int indexOf(T value) {
+    public int indexOf(int value) {
         Node current = head;
         int index = 0;
         while (current != null) {
-            if (Objects.equals(current.data, value)) {
+            if (current.data == value) {
                 return index;
             }
             current = current.next;
@@ -197,11 +190,11 @@ class DoublyLinkedList<T extends Comparable<T>> {
         return -1;
     }
 
-    public boolean contains(T value) {
+    public boolean contains(int value) {
         return indexOf(value) != -1;
     }
 
-    public T findMiddle() {
+    public Integer findMiddle() {
         if (head == null) {
             return null;
         }
@@ -242,8 +235,8 @@ class DoublyLinkedList<T extends Comparable<T>> {
             swapped = false;
             Node current = head;
             while (current != null && current.next != null) {
-                if (current.data.compareTo(current.next.data) > 0) {
-                    T temp = current.data;
+                if (current.data > current.next.data) {
+                    int temp = current.data;
                     current.data = current.next.data;
                     current.next.data = temp;
                     swapped = true;
@@ -295,7 +288,7 @@ public class DoublyLinkedListDemo {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        DoublyLinkedList<Integer> list = new DoublyLinkedList<>();
+        DoublyLinkedList list = new DoublyLinkedList();
         int choice;
 
         do {
