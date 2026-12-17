@@ -1,0 +1,164 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.Scanner;
+
+public class ExpressionConverter {
+
+    private static int precedence(char op) {
+        return switch (op) {
+            case '+', '-' -> 1;
+            case '*', '/', '%' -> 2;
+            case '^' -> 3;
+            default -> -1;
+        };
+    }
+
+    private static boolean isRightAssociative(char op) {
+        return op == '^';
+    }
+
+    private static boolean isOperator(char c) {
+        return precedence(c) != -1;
+    }
+
+    public static String infixToPostfix(String expr) {
+        StringBuilder out = new StringBuilder();
+        Deque<Character> stack = new ArrayDeque<>();
+
+        for (char c : expr.toCharArray()) {
+            if (Character.isWhitespace(c)) {
+                continue;
+            }
+            if (Character.isLetterOrDigit(c)) {
+                out.append(c);
+            } else if (c == '(') {
+                stack.push(c);
+            } else if (c == ')') {
+                while (!stack.isEmpty() && stack.peek() != '(') {
+                    out.append(stack.pop());
+                }
+                if (!stack.isEmpty()) {
+                    stack.pop(); // remove '('
+                }
+            } else if (isOperator(c)) {
+                while (!stack.isEmpty() && stack.peek() != '(') {
+                    char top = stack.peek();
+                    int pTop = precedence(top);
+                    int pCurr = precedence(c);
+                    if (pTop > pCurr || (pTop == pCurr && !isRightAssociative(c))) {
+                        out.append(stack.pop());
+                    } else {
+                        break;
+                    }
+                }
+                stack.push(c);
+            }
+        }
+
+        while (!stack.isEmpty()) {
+            out.append(stack.pop());
+        }
+        return out.toString();
+    }
+
+    public static String infixToPrefix(String expr) {
+        StringBuilder reversed = new StringBuilder(expr).reverse();
+        for (int i = 0; i < reversed.length(); i++) {
+            char ch = reversed.charAt(i);
+            if (ch == '(') {
+                reversed.setCharAt(i, ')');
+            } else if (ch == ')') {
+                reversed.setCharAt(i, '(');
+            }
+        }
+
+        StringBuilder out = new StringBuilder();
+        Deque<Character> stack = new ArrayDeque<>();
+
+        for (char c : reversed.toString().toCharArray()) {
+            if (Character.isWhitespace(c)) {
+                continue;
+            }
+            if (Character.isLetterOrDigit(c)) {
+                out.append(c);
+            } else if (c == '(') {
+                stack.push(c);
+            } else if (c == ')') {
+                while (!stack.isEmpty() && stack.peek() != '(') {
+                    out.append(stack.pop());
+                }
+                if (!stack.isEmpty()) {
+                    stack.pop();
+                }
+            } else if (isOperator(c)) {
+                // In reversed scan, '^' behaves left-associatively while +, -, *, / pop only on higher precedence
+                while (!stack.isEmpty() && stack.peek() != '(') {
+                    char top = stack.peek();
+                    int pTop = precedence(top);
+                    int pCurr = precedence(c);
+                    if (pTop > pCurr || (pTop == pCurr && c == '^')) {
+                        out.append(stack.pop());
+                    } else {
+                        break;
+                    }
+                }
+                stack.push(c);
+            }
+        }
+
+        while (!stack.isEmpty()) {
+            out.append(stack.pop());
+        }
+        return out.reverse().toString();
+    }
+
+    public static String postfixToInfix(String postfix) {
+        Deque<String> stack = new ArrayDeque<>();
+        for (char c : postfix.toCharArray()) {
+            if (Character.isWhitespace(c)) {
+                continue;
+            }
+            if (Character.isLetterOrDigit(c)) {
+                stack.push(String.valueOf(c));
+            } else if (isOperator(c)) {
+                String b = stack.pop();
+                String a = stack.pop();
+                stack.push("(" + a + c + b + ")");
+            }
+        }
+        return stack.isEmpty() ? "" : stack.pop();
+    }
+
+    public static String prefixToInfix(String prefix) {
+        Deque<String> stack = new ArrayDeque<>();
+        for (int i = prefix.length() - 1; i >= 0; i--) {
+            char c = prefix.charAt(i);
+            if (Character.isWhitespace(c)) {
+                continue;
+            }
+            if (Character.isLetterOrDigit(c)) {
+                stack.push(String.valueOf(c));
+            } else if (isOperator(c)) {
+                String a = stack.pop();
+                String b = stack.pop();
+                stack.push("(" + a + c + b + ")");
+            }
+        }
+        return stack.isEmpty() ? "" : stack.pop();
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter infix expression: ");
+        String infix = sc.nextLine();
+
+        String postfix = infixToPostfix(infix);
+        String prefix = infixToPrefix(infix);
+
+        System.out.println("Postfix:          " + postfix);
+        System.out.println("Prefix:           " + prefix);
+        System.out.println("Postfix -> Infix: " + postfixToInfix(postfix));
+        System.out.println("Prefix  -> Infix: " + prefixToInfix(prefix));
+        sc.close();
+    }
+}
