@@ -1,0 +1,167 @@
+class LinearQueue 
+{
+    int[] arr;
+    int front = 0, rear = -1, maxSize;
+
+    public LinearQueue(int size) 
+    {
+        maxSize = size;
+        arr = new int[maxSize];
+    }
+
+    public void enqueue(int element) 
+    {
+        if (isFull()) 
+        {
+            System.out.println("Linear Queue Overflow!");
+            return;
+        }
+        arr[++rear] = element;
+    }
+
+    public int dequeue() 
+    {
+        if (isEmpty()) 
+        {
+            System.out.println("Linear Queue Underflow!");
+            return -1;
+        }
+        return arr[front++];
+    }
+
+    public int peek() 
+    {
+        if (isEmpty()) 
+        {
+            System.out.println("Linear Queue is empty!");
+            return -1;
+        }
+        return arr[front];
+    }
+
+    public boolean isEmpty() 
+    {
+        return front > rear;
+    }
+
+    public boolean isFull() 
+    {
+        return rear == maxSize - 1;
+    }
+
+    public void display() 
+    {
+        if (isEmpty()) 
+        {
+            System.out.println("Linear Queue is empty!");
+            return;
+        }
+        System.out.print("Linear Queue: ");
+        for (int i = front; i <= rear; i++) 
+        {
+            System.out.print(arr[i] + " ");
+        }
+        System.out.println();
+    }
+}
+
+class CircularQueue 
+{
+    int[] arr;
+    int front = 0, rear = -1, count = 0, maxSize;
+
+    public CircularQueue(int size) 
+    {
+        maxSize = size;
+        arr = new int[maxSize];
+    }
+
+    public void enqueue(int element) 
+    {
+        if (isFull()) 
+        {
+            System.out.println("Circular Queue Overflow!");
+            return;
+        }
+        rear = (rear + 1) % maxSize;
+        arr[rear] = element;
+        count++;
+    }
+
+    public int dequeue() 
+    {
+        if (isEmpty()) 
+        {
+            System.out.println("Circular Queue Underflow!");
+            return -1;
+        }
+        int element = arr[front];
+        front = (front + 1) % maxSize;
+        count--;
+        return element;
+    }
+
+    public int peek() 
+    {
+        if (isEmpty()) 
+        {
+            System.out.println("Circular Queue is empty!");
+            return -1;
+        }
+        return arr[front];
+    }
+
+    public boolean isEmpty() 
+    {
+        return count == 0;
+    }
+
+    public boolean isFull() 
+    {
+        return count == maxSize;
+    }
+
+    public void display() 
+    {
+        if (isEmpty()) 
+        {
+            System.out.println("Circular Queue is empty!");
+            return;
+        }
+        System.out.print("Circular Queue: ");
+        for (int i = 0; i < count; i++) 
+        {
+            System.out.print(arr[(front + i) % maxSize] + " ");
+        }
+        System.out.println();
+    }
+}
+
+public class QueueDemo 
+{
+    public static void main(String[] args) 
+    {
+        // 1. Linear Queue Test
+        LinearQueue lq = new LinearQueue(3);
+        lq.enqueue(10);
+        lq.enqueue(20);
+        lq.enqueue(30);
+        lq.display();
+        System.out.println("Removed: " + lq.dequeue());
+        lq.enqueue(40); // Fails (Overflow) even though index 0 is free
+
+        System.out.println();
+
+        // 2. Circular Queue Test
+        CircularQueue cq = new CircularQueue(3);
+        cq.enqueue(10);
+        cq.enqueue(20);
+        cq.enqueue(30);
+        cq.display();
+        System.out.println("Removed: " + cq.dequeue());
+        cq.enqueue(40); // Succeeds by wrapping around to index 0
+        cq.display();
+        System.out.println("Front element: " + cq.peek());
+    }
+}
+
