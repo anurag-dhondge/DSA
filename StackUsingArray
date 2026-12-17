@@ -1,0 +1,84 @@
+class StackUsingArray 
+{
+    int[] arr;
+    int top = -1, maxSize;
+
+    public StackUsingArray(int size) 
+    {
+        maxSize = size;
+        arr = new int[maxSize];
+    }
+
+    public void push(int data) 
+    {
+        if (isFull()) 
+        {
+            System.out.println("Stack Overflow!");
+            return;
+        }
+        arr[++top] = data;
+        System.out.println("Pushed: " + data);
+    }
+
+    public int pop() 
+    {
+        if (isEmpty()) 
+        {
+            System.out.println("Stack Underflow!");
+            return -1;
+        }
+        return arr[top--];
+    }
+
+    public int peek() 
+    {
+        if (isEmpty()) 
+        {
+            System.out.println("Stack is empty!");
+            return -1;
+        }
+        return arr[top];
+    }
+
+    public boolean isFull() 
+    {
+        return top == maxSize - 1;
+    }
+
+    public boolean isEmpty() 
+    {
+        return top == -1;
+    }
+
+    public void display() 
+    {
+        if (isEmpty()) 
+        {
+            System.out.println("Stack is empty!");
+            return;
+        }
+        System.out.print("Stack (Top -> Bottom): ");
+        for (int i = top; i >= 0; i--) 
+        {
+            System.out.print(arr[i] + " ");
+        }
+        System.out.println();
+    }
+}
+
+public class StackUsingArrayDemo 
+{
+    public static void main(String[] args) 
+    {
+        StackUsingArray stack = new StackUsingArray(3);
+        stack.push(10);
+        stack.push(20);
+        stack.push(30);
+        stack.push(40); // Overflow
+        stack.display();
+
+        System.out.println("Top element: " + stack.peek());
+        System.out.println("Popped: " + stack.pop());
+        stack.display();
+    }
+}
