@@ -1,0 +1,331 @@
+import java.util.Scanner;
+
+class Node 
+{
+    int data;
+    Node next;
+
+    public Node(int data) 
+    {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+class LinkedList 
+{
+    Node head;
+    int count;
+
+    public void addAtEnd(int data) 
+    {
+        Node newNode = new Node(data);
+        count++;
+        if (head == null) 
+        {
+            head = newNode;
+            return;
+        }
+
+        Node temp = head;
+        while (temp.next != null) 
+        {
+            temp = temp.next;
+        }
+        temp.next = newNode;
+    }
+
+    public void addAtBeginning(int data) 
+    {
+        Node newNode = new Node(data);
+        count++;
+        if (head == null) 
+        {
+            head = newNode;
+            return;
+        }
+        newNode.next = head;
+        head = newNode;
+    }
+
+    public void addAtPosition(int position, int data) 
+    {
+        if (position < 0 || position > count) 
+        {
+            System.out.println("Cannot add node in linked list, invalid position (valid: 0 to " + count + ").");
+            return;
+        }
+
+        if (position == 0) 
+        {
+            addAtBeginning(data);
+            return;
+        }
+
+        if (position == count) 
+        {
+            addAtEnd(data);
+            return;
+        }
+
+        Node newNode = new Node(data);
+        Node temp = head;
+        for (int i = 0; i < position - 1; i++) 
+        {
+            temp = temp.next;
+        }
+        
+        newNode.next = temp.next;
+        temp.next = newNode;
+        count++;
+    }
+
+    public void display() 
+    {
+        if (head == null) 
+        {
+            System.out.println("List is empty: null");
+            return;
+        }
+        
+        Node temp = head;
+        while (temp != null) 
+        {
+            System.out.print(temp.data + " -> ");
+            temp = temp.next;
+        }
+        System.out.println("null");
+    }
+
+    public int size() 
+    {
+        return count;
+    }
+
+    public void deleteAtEnd() 
+    {
+        if (head == null) 
+        {
+            System.out.println("List is already empty. Nothing to delete.");
+            return;
+        }
+        
+        if (head.next == null) 
+        {
+            head = null;
+            count--;
+            System.out.println("Deleted the last remaining node.");
+            return;
+        }
+        
+        Node temp = head;
+        while (temp.next.next != null) 
+        {
+            temp = temp.next;
+        }
+        temp.next = null;
+        count--;
+        System.out.println("Deleted node from end.");
+    }
+
+    public void deleteFirst() 
+    {
+        if (head == null) 
+        {
+            System.out.println("List is already empty. Nothing to delete.");
+            return;
+        }
+        head = head.next;
+        count--;
+        System.out.println("Deleted first node.");
+    }
+
+    public void updateAtBeginning(int newValue) 
+    {
+        if (head == null) 
+        {
+            System.out.println("List is empty.");
+            return;
+        }
+        head.data = newValue;
+        System.out.println("Updated first node.");
+    }
+
+    public void updateAtEnd(int newValue) 
+    {
+        if (head == null) 
+        {
+            System.out.println("List is empty.");
+            return;
+        }
+        
+        Node temp = head;
+        while (temp.next != null) 
+        {
+            temp = temp.next;
+        }
+        temp.data = newValue;
+        System.out.println("Updated last node.");
+    }
+
+    public void updateAtPosition(int pos, int newValue) 
+    {
+        if (head == null || pos < 1 || pos > count) 
+        {
+            System.out.println("Cannot update node, invalid position (valid: 1 to " + count + ").");
+            return;
+        }
+
+        if (pos == 1) 
+        {
+            updateAtBeginning(newValue);
+            return;
+        }
+
+        Node temp = head;
+        for (int i = 1; i < pos; i++) 
+        {
+            temp = temp.next;
+        }
+        temp.data = newValue;
+        System.out.println("Updated node at position " + pos + ".");
+    }
+
+    public void reverse() 
+    {
+        if (head == null || head.next == null) 
+        {
+            System.out.println("List reversed.");
+            return;
+        }
+        
+        Node prev = null;
+        Node current = head;
+
+        while (current != null) 
+        {
+            Node next = current.next;
+            current.next = prev;
+            prev = current;
+            current = next;
+        }
+        head = prev;
+        System.out.println("List reversed.");
+    }
+}
+
+public class LinkedListDemo 
+{
+    private static int readInt(Scanner scanner, String abc) 
+    {
+        while (true) 
+        {
+            System.out.print(abc);
+            if (scanner.hasNextInt()) 
+            {
+                return scanner.nextInt();
+            }
+            System.out.println("Please enter a valid integer.");
+            scanner.next(); // discard invalid token
+        }
+    }
+
+    public static void main(String[] args) 
+    {
+        LinkedList linkedList = new LinkedList();
+        Scanner scanner = new Scanner(System.in);
+        int choice;
+
+        do 
+        {
+            System.out.println("\n--- Singly Linked List Menu ---");
+            System.out.println("1. Add at Beginning");
+            System.out.println("2. Add at End");
+            System.out.println("3. Add at Position (0-based index)");
+            System.out.println("4. Delete First");
+            System.out.println("5. Delete at End");
+            System.out.println("6. Reverse List");
+            System.out.println("7. Display List");
+            System.out.println("8. Get Size");
+            System.out.println("9. Update at Beginning");
+            System.out.println("10. Update at End");
+            System.out.println("11. Update at Position (1-based index)");
+            System.out.println("0. Exit");
+
+            choice = readInt(scanner, "Enter your choice: ");
+
+            switch (choice) 
+            {
+                case 1: 
+                {
+                    int data = readInt(scanner, "Enter value to add at beginning: ");
+                    linkedList.addAtBeginning(data);
+                    linkedList.display();
+                    break;
+                }
+                case 2: 
+                {
+                    int data = readInt(scanner, "Enter value to add at end: ");
+                    linkedList.addAtEnd(data);
+                    linkedList.display();
+                    break;
+                }
+                case 3: 
+                {
+                    int pos = readInt(scanner, "Enter position (0 to " + linkedList.size() + "): ");
+                    int data = readInt(scanner, "Enter value to insert: ");
+                    linkedList.addAtPosition(pos, data);
+                    linkedList.display();
+                    break;
+                }
+                case 4:
+                    linkedList.deleteFirst();
+                    linkedList.display();
+                    break;
+                case 5:
+                    linkedList.deleteAtEnd();
+                    linkedList.display();
+                    break;
+                case 6:
+                    linkedList.reverse();
+                    linkedList.display();
+                    break;
+                case 7:
+                    linkedList.display();
+                    break;
+                case 8:
+                    System.out.println("Current size: " + linkedList.size());
+                    break;
+                case 9: 
+                {
+                    int newValue = readInt(scanner, "Enter new value for beginning: ");
+                    linkedList.updateAtBeginning(newValue);
+                    linkedList.display();
+                    break;
+                }
+                case 10: 
+                {
+                    int newValue = readInt(scanner, "Enter new value for end: ");
+                    linkedList.updateAtEnd(newValue);
+                    linkedList.display();
+                    break;
+                }
+                case 11: 
+                {
+                    int pos = readInt(scanner, "Enter position (1 to " + linkedList.size() + "): ");
+                    int newValue = readInt(scanner, "Enter new value: ");
+                    linkedList.updateAtPosition(pos, newValue);
+                    linkedList.display();
+                    break;
+                }
+                case 0:
+                    System.out.println("Exiting program.");
+                    break;
+                default:
+                    System.out.println("Invalid choice. Try again.");
+            }
+        } while (choice != 0);
+
+        scanner.close();
+    }
+}
